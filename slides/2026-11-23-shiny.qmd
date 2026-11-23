@@ -1,7 +1,7 @@
 ---
 title: Shiny
 author: "Jo Hardin"
-subtitle: "November 24, 2025"
+subtitle: "November 23, 2026"
 format:
   revealjs:
     incremental: false
@@ -33,7 +33,7 @@ library(ggthemes)
 ```
 
 
-# Agenda  11/24/25
+# Agenda  11/23/26
 
 1. Shiny examples
 2. parts of a Shiny file
@@ -42,18 +42,27 @@ library(ggthemes)
 # What is Shiny?
 
 
-> Shiny is an R package that allows you to easily create rich, interactive web apps. Shiny allows you to take your work in R or Python and expose it via a web browser so that anyone can use it. 
+> Shiny is an R package that allows you to easily create rich, interactive web apps and dashboards. Shiny allows you to take your work in R or Python and expose it via a web browser so that anyone can use it. 
 
 ## Examples
 
 See the following gallery of Shiny example from Posit: <a href = "https://shiny.posit.co/r/gallery/" target = "_blank">https://shiny.posit.co/r/gallery/</a>
 
+```{r}
+#| echo: false
+#| fig-align: center
+knitr::include_graphics("../images/gallery.png")
+```
 
+<!--
 <iframe width="780" height="500" src="https://shiny.posit.co/r/gallery/" title="Widgets" data-external="1"></iframe>
+-->
 
 ## A simple Shiny App
 
-Put the following into a Shiny App using `File` $\rightarrow$ `New File` $\rightarrow$ `Shiny Web App ...` as a file called `app.R`.
+Put the following into a Shiny App using `File` $\rightarrow$ `New File` $\rightarrow$ `R File` as a file called `app.R`.
+
+Then click on `Run Shiny App`: ▷
 
 ```{r}
 #| eval: false
@@ -68,12 +77,14 @@ server <- function(input, output, session) {}
 shinyApp(ui, server)
 ```
 
-
+<!--
 ```{r}
 #| echo: false
 #| fig-align: center
 knitr::include_graphics("../images/shiny_start.png")
 ```
+-->
+
 
 ## What are the parts of a Shiny App?
 
@@ -83,7 +94,7 @@ Looking closely at the code above, the `app.R` does four things:
 
 2. It defines the user interface, the HTML webpage that humans interact with. In this case, it’s a page containing the words "Hello, world!".
 
-3. It specifies the behaviour of our app by defining a server function. It’s currently empty, so our app doesn’t do anything, but we’ll be back to revisit this shortly.
+3. It specifies the behaviour of our app by defining a server function (currently empty, so our app doesn’t do anything, but we’ll be back to revisit this shortly).
 
 4. It executes `shinyApp(ui, server)` to construct and start a Shiny application from UI and server.
 
@@ -92,7 +103,7 @@ Looking closely at the code above, the `app.R` does four things:
 ::: {.callout-tip icon=false}
 ## To run Shiny
 
-* Click the Run App button in the document toolbar.
+* Click the Run App button in the document toolbar (see: ▷).
 
 ```{r}
 #| echo: false
@@ -162,18 +173,10 @@ shinyApp(
 
 <iframe width="780" height="500" src="https://rundel.shinyapps.io/widgets/" title="Widgets" data-external="1"></iframe>
 
-## The default Shinny App
+## A Shinny App
 
 ```{r}
 #| eval: false
-#
-# This is a Shiny web application. You can run the application by clicking
-# the 'Run App' button above.
-#
-# Find out more about building applications with Shiny here:
-#
-#    https://shiny.posit.co/
-#
 
 library(shiny)
 library(tidyverse)
@@ -219,7 +222,7 @@ shinyApp(ui = ui, server = server)
 
 * Run in Positron
 
-* See the app in action here: <a href = "https://shiny.posit.co/r/gallery/start-simple/faithful/" target = "_blank">https://shiny.posit.co/r/gallery/start-simple/faithful/</a>
+* See the app in action here: <a href = "https://hardin47-oldfaithful.share.connect.posit.cloud/" target = "_blank">https://hardin47-oldfaithful.share.connect.posit.cloud/</a>
 
 ## reactive()
 
@@ -236,6 +239,8 @@ Do not use `reactive()` within any of the `render*()` functions because they are
 ## Live demo
 
 Let's build a weather app!  See sample files here:  <a href = "https://github.com/hardin47/ds002r-fds/tree/main/Shiny_weather" target = "_blank">https://github.com/hardin47/ds002r-fds/tree/main/Shiny_weather</a>
+
+And deployed app here: <a href = "https://hardin47-weather.share.connect.posit.cloud" target = "_blank">https://hardin47-weather.share.connect.posit.cloud</a>
 
 ## Shiny in Python
 

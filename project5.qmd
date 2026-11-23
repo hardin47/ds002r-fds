@@ -32,12 +32,12 @@ Your analysis should have the following elements:
 ## Logistics
 
 * The information on how to connect to the **SQL** database was sent / posted via Canvas announcements. Please ask if you don't have the email!
-* Recall that the <a href = "https://ds002r-fds.netlify.app/slides/2025-11-12-clauses" target = "_blank">in-class slides on **SQL** statements</a> provide many **SQL** queries that give a sense of the datasets.
+* Recall that the <a href = "https://ds002r-fds.netlify.app/slides/2026-11-18-clauses" target = "_blank">in-class slides on **SQL** statements</a> provide many **SQL** queries that give a sense of the datasets.
 * The goal is to use **SQL** for 100% of the data wrangling. If there is some data wrangling that you need to do and can't figure it out in **SQL**, please ask.
 * All wrangling (i.e., all **SQL** code) should be written in **SQL** chunks, not **R** chunks.
 * In almost every case, you should use the entire table (i.e., no reason to use `LIMIT` on your final analysis). Please confirm with me in advance if you do need to use `LIMIT` for some reason. The expectation is that your `WHERE` clause will filter the data to make it small enough to use in memory.
 * You are unlikely to use a `JOIN`, but you might want to use a `UNION`. `UNION` is similar to `rbind()` in R, so make sure that the columns of the two tables measure exactly the same thing.
-* work in your website .Rproj, do not start a new R Project.
+* work in your website that is already connected to GitHub.
 * at a minimum, start by describing what you plan to do (3-4 sentences). end with a description of what you did (3-4 sentences).  That is, use words to guide the reader through your analysis.
 * please include all your code used in the analysis (but feel free to use code folding^[code folding allows the user can see the code if they want to: https://quarto.org/docs/output-formats/html-code.html#folding-code]).
 * make sure that all graphs are well-labeled (including x and y axes, title of the graph, and accurate and succinct labels for color and fill).
@@ -47,7 +47,7 @@ Your analysis should have the following elements:
 
 ## Timeline
 
-Project 5 must be submitted on Canvas (not Gradescope) by **11:59 PM on Monday December 1**.  You will add a tab to your Quarto webpage and submit the new page's URL. [Remember, you should continue to work in your website Rproj. Do not start a new R Project.]
+Project 5 should be submitted on Canvas (not Gradescope) by **11:59 PM on Friday December 4**.  You will add a tab to your Quarto webpage and submit the new page's URL on Canvas. 
 
 
 <!--
