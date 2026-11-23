@@ -130,7 +130,7 @@ schedule <- tribble(
   'Shiny(?)+ <br> Thanksgiving',
   '{{< fa book-open >}} <a href="https://mastering-shiny.org/" target = "_blank">Matering Shiny</a> <br> {{< fa book-open >}} <a href="https://mdsr-book.github.io/mdsr3e/14-datavizIII.html#sec-shiny" target = "_blank">MDSR Interactive web apps with Shiny</a> <br> {{< fa book-open >}} <a href="https://st47s.com/DS002R/Notes/12-shiny.html" target = "_blank">Shiny</a> <br> {{< fa desktop >}} <a href="https://ds002r-fds.netlify.app/slides/2026-11-23-shiny.html" target = "_blank">Shiny</a>',
   '{{< fa code >}} <a href="https://github.com/orgs/ST47S-FODS-Fall2026/repositories" target = "_blank">HW 7</a> - due 11.24.26 <br> <i class="fa-regular fa-circle-question"></i> Quiz 5 <b> Monday </b> 11.23.26 <br>(or Thursday 11.19.26)',
-  ' ',
+  '<a href = "https://github.com/hardin47/ds002r-fds/tree/main/Shiny_weather" target = "_blank">sample shiny weather files</a>',
 
   "Week 14 <br> 11.30.26",
   'SQL',

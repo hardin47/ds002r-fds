@@ -9,7 +9,6 @@ weather <- read_csv("data/weather.csv")
 
 # create app –------------------------------------------------------------------
 
-shinyApp(
   ui = fluidPage(
     titlePanel("Weather Forecasts"),
     sidebarLayout(
@@ -26,4 +25,4 @@ shinyApp(
     # server code goes here
     
   }
-)
+shinyApp(ui = ui, server = server)
