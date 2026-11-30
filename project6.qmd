@@ -5,25 +5,30 @@ description: |
 format: html
 ---
 
-## ADD: a readme to the GitHub repo for your website
-
 The plan for project 6 is to update your website (and projects within) so that it puts your best foot forward for anyone who might be looking at it. That is, you should remove all of the information about the class and make it a website about you and your work more generally.
 
 ## Tasks
 
 Project 6 has three main tasks:
 
-1. The first is to re-do all the previous projects. Not only should you address all the issues that have been previously brought to light (see comments on projects on Canvas), but you should also do things like removing the warnings & messages.  Make sure that all data and ideas have been properly cited.  Rewrite any code so that it is actually **your** work (instead of, for example, copied directly from ChatGPT). Give all graphs proper captions. Explain your work.  You will write up (and turn in, separate from your website) a document explaining what changes and updates you've made.
+1. The first is to re-do all the previous projects. 
+* Not only should you address the issues that have been previously brought to light (see comments on projects on Canvas), but you should also do things like removing the warnings & messages.  Make sure that all data and ideas have been properly cited.  
+* Rewrite any code so that it is actually **your** work (instead of, for example, copied directly from ChatGPT). 
+* Give all graphs proper captions. 
+* Explain your work.  
+* Add a README.md to the GitHub repo that describes your work. Add the link to the website in the README.md file.
 
-2. The second thing to do is to prepare a ~5 min presentation on some aspect of your project.  It can be about any aspect of the project (or all aspects of the project), and your presentation should be as if to a client about the work.  You'll create the presentation in Quarto (formatted as revealjs) rendered to html.  The presentation will be either on Friday December 5th during reading days (9am-noon) or during our regularly scheduled final time, Wednesday December 10th 9am-noon (your choice).
+You will write up (and turn in, separate from your website) a document explaining what changes and updates you've made.
+
+2. The second thing to do is to prepare a ~5 min presentation on some aspect of your project.  It can be about any aspect of the project (or all aspects of the project), and your presentation should be as if to a client about the work.  You'll create the presentation in Quarto (formatted as revealjs) rendered to html.  The presentation will be either on Friday December 11th during reading days (9am-noon) or during our regularly scheduled final time, Friday December 18th 9am-noon (your choice).
 
 3. Write up a document detailing the changes you have made to your website.
 
 ## Timeline
 
-Project 6 must be submitted on Canvas (not Gradescope) by **11:59 PM on Wednesday, December 10, 2025**.  To Canvas submit two things:  1. the URL of your overall website, 2. a document detailing the changes you have made.
+Project 6 must be submitted on Canvas (not Gradescope) by **11:59 PM on Friday, December 18, 2026**.  To Canvas submit two things:  1. the URL of your overall website, 2. a document detailing the changes you have made.
 
-Additionally, you will give a ~5 min presentation to the class on some aspect(s) of your project.  You can describe one of the projects, the creation of the website, the entire project overall, or any other aspect of the project.  (You will present either on the Friday December 5th during reading days (9am-noon) or during our regularly scheduled final time, Wednesday December 10th 9am-noon.)
+Additionally, you will give a ~5 min presentation to the class on some aspect(s) of your project.  You can describe one of the projects, the creation of the website, the entire project overall, or any other aspect of the project.  (You will present either on the Friday December 11th during reading days (9am-noon) or during our regularly scheduled final time, Friday December 18th 9am-noon.)
 
 ## Presentation
 
@@ -47,11 +52,11 @@ execute:
 ---
 ```
 
-The presentation should be on the website (i.e., it should have a URL). Just like with each of the previous projects, open the .RProject from the appropriate folder, then from  the pull down menus click on `File -> New File -> Quarto Presentation`. Link the project from within "_quarto.yml".
+The presentation should be on the website (i.e., it should have a URL). Just like with each of the previous projects, from  the pull down menus click on `File -> New File -> Quarto Presentation`. Link the project from within "_quarto.yml".
 
 ## Hints
 
-IMPORTANT: you want your website to represent **your** knowledge.  If all the code on the website is from ChatGPT, you should go back and re-write the code so that it actually represents what you have learned in the class.
+IMPORTANT: you want your website to represent **your** knowledge.  If all the code on the website is from ChatGPT (etc.), you should go back and re-write the code so that it actually represents what you have learned in the class.
 
   * clean up the entire website
      - no warnings or messages
@@ -77,14 +82,14 @@ IMPORTANT: you want your website to represent **your** knowledge.  If all the co
 
 ## Extra credit
 
-You may earn one extra credit point toward the projects for doing something new / expanding extensively on one of the previous projects. To earn extra credit, please give a full explanation for what you did.  Stating "I added regular expressions" is not sufficient for me to get a sense for what you did.  Feel free to include before and after images in your project write-up.
+You may earn one extra credit point toward the projects for doing something new / expanding extensively on one of the previous projects. To earn extra credit, please give a full explanation for what you did.  Stating "I added regular expressions" is not sufficient for me to get a sense for what you did. Additionally, just letting AI write up extra code is not sufficient. You will have to explain (in your write-up) exactly what the new part is, how the code works, what you learned, etc. Feel free to include before and after images in your project write-up.
 
 Some examples include:
 
    - add extensive regular expressions to the project on string data
    - add regular expressions to the SQL project (regular expressions in SQL are slightly different)
    - add a shiny or plotly example to the graphs from TidyTuesday
-   - expand on the website extensively in new ways. For example, doing most of the following: adding a resume, including multiple new tabs to highlight other projects you've worked on, changing the format (colors, fonts) of the website, etc.
+   - expand on the website extensively in new ways. For example, doing all of the following: adding a resume, including multiple new tabs to highlight other projects you've worked on, changing the format (colors, fonts) of the website, plus one more change (describe).
 
   
   

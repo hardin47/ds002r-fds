@@ -1,7 +1,7 @@
 ---
 title: SQL joins
 author: "Jo Hardin"
-subtitle: "November 17 + 19, 2025"
+subtitle: "November 30 + December 2, 2026"
 format:
   revealjs:
     incremental: false
@@ -24,7 +24,7 @@ source("../_common.R")
 fontawesome::fa_html_dependency()
 ```
 
-# Agenda  11/17/25
+# Agenda  11/30/26
 
 1. Joining
 
@@ -93,14 +93,63 @@ An inner join combines two datasets returning only the observations that exist i
 
 ```{r}
 sqldf::sqldf(
-  "SELECT star.name,
-                     star.band,
-                     inst.plays
-              FROM band_members AS star
-              JOIN band_instruments AS inst ON star.name = inst.name"
+  "SELECT star.name, star.band, inst.plays
+    FROM band_members AS star
+    JOIN band_instruments AS inst ON star.name = inst.name"
 )
 ```
 
+
+## Rock bands - `LEFT JOIN` {.scrollable}
+
+A left join combines two datasets returning every observation that exists in the left (or first) original dataset.  
+
+```{r}
+sqldf::sqldf(
+  "SELECT star.name, star.band, inst.plays
+    FROM band_members AS star
+    LEFT JOIN band_instruments AS inst ON star.name = inst.name"
+)
+```
+
+
+## Rock bands - `RIGHT JOIN` {.scrollable}
+
+A right join combines two datasets returning every observation that exists in the right (or second) original dataset. (Note: `star.name`)
+
+```{r}
+sqldf::sqldf(
+  "SELECT star.name, star.band, inst.plays
+    FROM band_members AS star
+    RIGHT JOIN band_instruments AS inst ON star.name = inst.name"
+)
+```
+
+
+## Rock bands - `RIGHT JOIN` {.scrollable}
+
+A right join combines two datasets returning every observation that exists in the right (or second) original dataset. (Note: `inst.name`)
+
+```{r}
+sqldf::sqldf(
+  "SELECT inst.name, star.band, inst.plays
+    FROM band_members AS star
+    RIGHT JOIN band_instruments AS inst ON star.name = inst.name"
+)
+```
+
+
+## Rock bands - `CROSS JOIN` {.scrollable}
+
+A cross join combines every row from one table with every row from another table to produce the Cartesian product of the two tables.
+
+```{r}
+sqldf::sqldf(
+  "SELECT *
+   FROM band_members AS star
+   CROSS JOIN band_instruments AS inst"
+)
+```
 
 ## Rock bands - `FULL JOIN` {.scrollable}
 
@@ -113,49 +162,6 @@ band_members |>
 
 The `full_join()` function does not have an equivalent in **MySQL**.  See later slides for using `JOIN`s and `UNION`s to produce a full join.
 
-## Rock bands - `LEFT JOIN` {.scrollable}
-
-A left join combines two datasets returning every observation that exists in the left (or first) original dataset.  
-
-```{r}
-sqldf::sqldf(
-  "SELECT star.name,
-                     star.band,
-                      inst.plays
-              FROM band_members AS star
-              LEFT JOIN band_instruments AS inst 
-              ON star.name = inst.name"
-)
-```
-
-
-## Rock bands - `RIGHT JOIN` {.scrollable}
-
-A right join combines two datasets returning every observation that exists in the right (or second) original dataset. 
-
-```{r}
-sqldf::sqldf(
-  "SELECT inst.name,
-                     star.band,
-                      inst.plays
-              FROM band_members AS star
-              RIGHT JOIN band_instruments AS inst 
-              ON star.name = inst.name"
-)
-```
-
-
-## Rock bands - `CROSS JOIN` {.scrollable}
-
-A cross join combines every row from one table with every row from another table to produce the Cartesian product of the two tables.
-
-```{r}
-sqldf::sqldf(
-  "SELECT *
-              FROM band_members AS star
-              CROSS JOIN band_instruments AS inst"
-)
-```
 
 # Today's example
 
@@ -191,6 +197,8 @@ con_imdb <- DBI::dbConnect(
 
 ```{sql}
 --| connection: con_imdb
+--| max.print: -1
+--| echo: fenced
 
 SHOW TABLES;
 ```
@@ -199,6 +207,7 @@ SHOW TABLES;
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM kind_type
 LIMIT 0, 10;
@@ -211,6 +220,7 @@ In the `imdb` database, the `title` table includes information about the 4,626,3
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM title LIMIT 0, 10;
 ```
@@ -221,6 +231,7 @@ The `movie_info_idx` table does not contain much information about each particul
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM movie_info_idx LIMIT 0, 6;
 ```
@@ -231,6 +242,7 @@ SELECT * FROM movie_info_idx LIMIT 0, 6;
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT title.id,
        title.title,
@@ -243,7 +255,6 @@ WHERE title.production_year = 2015
     AND movie_info_idx.info > 150000       # at least 150,000 votes
 ORDER BY movie_info_idx.info DESC
 LIMIT 0, 20;
-
 ```
 
 Some aspects of the query are worth pointing out:  
@@ -261,9 +272,9 @@ Some aspects of the query are worth pointing out:
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM cast_info LIMIT 0, 10;
-
 ```
 
 
@@ -276,9 +287,9 @@ SELECT * FROM cast_info LIMIT 0, 10;
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM aka_name LIMIT 0, 10;
-
 ```
 
 
@@ -288,9 +299,9 @@ SELECT * FROM aka_name LIMIT 0, 10;
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM title LIMIT 0, 10;
-
 ```
 
 ## `JOIN` IMDb title + actress {.scrollable}
@@ -299,6 +310,7 @@ Goal: identify the actresses in those movies with the highest number of votes.
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT DISTINCT t.title,
        idx.info,
@@ -337,6 +349,7 @@ Using subqueries, we can `JOIN` the two datasets using different `JOIN` techniqu
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT t.id,
        t.title,
@@ -362,7 +375,7 @@ ORDER BY idx.info DESC;
 
 ```{sql}
 --| connection: con_imdb
-
+--| echo: fenced
 
 SELECT a.person_id,
        a.movie_id,
@@ -387,6 +400,7 @@ With an inner `JOIN`, there are 32 rows corresponding to all the actresses in th
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM
 (SELECT t.id,
@@ -405,7 +419,6 @@ INNER JOIN (SELECT a.person_id,
     WHERE a.role_id = 2             # acresses only
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 LIMIT 0, 300;
-
 ```
 
 
@@ -416,6 +429,7 @@ With a `RIGHT JOIN`, there are more than 300 rows (the `LIMIT` clause keeps us f
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM
 (SELECT t.id,
@@ -434,7 +448,6 @@ RIGHT JOIN (SELECT a.person_id,
     WHERE a.role_id = 2             # acresses only
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 LIMIT 0, 300;
-
 ```
 
 ## `LEFT JOIN` {.scrollable}
@@ -444,6 +457,7 @@ With a `LEFT JOIN`, there are 33 rows corresponding to the actresses in the seve
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT * FROM
 (SELECT t.id,
@@ -462,7 +476,6 @@ LEFT JOIN (SELECT a.person_id,
     WHERE a.role_id = 2             # acresses only
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 LIMIT 0, 300;
-
 ```
 
 
@@ -473,6 +486,7 @@ We might, for example, want to know how many names / spellings of a name with a 
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT acts.person_id, 
        COUNT(*) AS num_repeat_names
@@ -501,6 +515,7 @@ We might, for example, want to know how many actresses with a specific `person_i
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT movs.id, 
        movs.title,
@@ -524,7 +539,7 @@ GROUP BY movs.id;
 ```
 
 
-# Agenda  11/19/25
+# Agenda  12/2/26
 
 1. Unions
 
@@ -556,6 +571,7 @@ Silly example where the column names are ignored.
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 SELECT 
     1 AS bar,
@@ -584,6 +600,7 @@ That is, the `WHERE` clause is different for the two subqueries.
 ## `UNION` {.scrollable}
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 (SELECT t.title, 
         t.production_year, 
@@ -625,6 +642,7 @@ With just `UNION`
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 (SELECT t.title,
         t.production_year, 
@@ -648,7 +666,6 @@ WHERE t.production_year = 2015
     AND idx.info_type_id = 100      
     AND idx.info > 400000)
 ORDER BY production_year DESC, num_votes;
-
 ```
 
 ## `UNION ALL` {.scrollable}
@@ -657,6 +674,7 @@ When `UNION ALL` is applied, The Martian is listed twice in the results table.
 
 ```{sql}
 --| connection: con_imdb
+--| echo: fenced
 
 (SELECT t.title,
         t.production_year, 
@@ -680,7 +698,6 @@ WHERE t.production_year = 2015
     AND idx.info_type_id = 100      
     AND idx.info > 400000)
 ORDER BY production_year DESC, num_votes;
-
 ```
 
 
@@ -688,7 +705,7 @@ ORDER BY production_year DESC, num_votes;
 
 ```{r}
 sqldf::sqldf(
-  "SELECT star.name,
+       "SELECT star.name,
                      star.band,
                      inst.plays
               FROM band_members AS star

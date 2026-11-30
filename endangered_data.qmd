@@ -80,7 +80,12 @@ schedule <- tribble(
   '<a href = "https://arctic.noaa.gov/report-card/" target = "_blank">Arctic Report Card (ARC)</a>', 
   '08-10-2026' , 
   'Peer-reviewed annual assessment of Arctic environmental conditions, published by NOAA every eyar since 2026. <a href = "https://alaskabeacon.com/2026/08/12/trump-administration-ends-noaa-support-for-annual-arctic-report-card/" target = "_blank">NOAA will no longer provide administrative support for the report.</a>  However, scientists will continue to collect climate data.',
-  '11-18-2026'
+  '11-18-2026',
+
+  '<a href = "https://www.epa.gov/AirToxScreen" target = "_blank">Air Toxics Screening Assessment cancer risk estimates</a>', 
+  '04-27-2026' , 
+  'The EPA continues to post air toxic emissions and concentration data, although the most recent <a href = "https://www.epa.gov/AirToxScreen" target = "_blank">data is from 2021</a>. It has <a href = "https://grist.org/regulation/the-epas-data-on-cancer-risk-from-air-pollution-has-gone-dark/" target = "_blank">dropped the cancer risk calculation</a> derived from it. The most recent <a href = "https://www.epa.gov/AirToxScreen/airtoxscreen-mapping-tool" target = "_blank">risk assessments are from 2020</a>.',
+  '11-28-2026'
 
 
 
