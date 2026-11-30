@@ -306,7 +306,19 @@ LIMIT 0, 10;
 ```
 
 
+## SELECT ... FROM
 
+You can't simultaneously select a raw column and an aggregate (e.g., average) of the column.
+
+```{sql}
+--| connection: con_traffic
+--| echo: fenced
+--| error: true
+
+SELECT vehicle_year, AVG(vehicle_year)
+FROM la_new_orleans_2020_04_01
+LIMIT 10;
+```
 
 ## Important note:
 
@@ -650,6 +662,25 @@ GROUP BY subject_race, wday
 ORDER BY wday, subject_race;
 ```
 
+## ORDER BY
+
+It wouldn't make sense to try to sort by a variable that isn't in the results set...
+
+
+```{sql}
+--| connection: con_traffic
+--| echo: fenced
+--| error: true
+
+SELECT subject_race,
+       COUNT(*) AS num_stops, 
+       MIN(subject_age) AS min_age,
+       MAX(subject_age) AS max_age,
+       DAYNAME(date) AS wday
+FROM la_new_orleans_2020_04_01
+GROUP BY subject_race, wday
+ORDER BY date;
+```
 
 ## ORDER BY
 

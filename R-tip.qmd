@@ -136,7 +136,12 @@ schedule <- tribble(
   'Tip 23', 
   'turn (back) on autocomplete', 
   'cntrl + space',
-  'both Windows and Mac'
+  'both Windows and Mac',
+
+  'Tip 4', 
+  'NA (not available) vs NaN (not a number)', 
+  '`is.na()` recognizes both, `is.nan()` only recognizes NaN',
+  'NaN is for computations like `sqrt(-1)` or `0/0`'
 
 )
 ```

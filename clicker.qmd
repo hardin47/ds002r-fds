@@ -3034,6 +3034,24 @@ LIMIT 10;
 
 ---
 
+(@) What is wrong with this **SQL** clause?[^126e]
+    (a) Use `MEAN()` instead of `AVG()`.
+    (b) Wrong order of keywords.
+    (c) Don't need `LIMIT 10` because output will be only one row.
+    (d) Need a comma after `avg_delay`.
+
+```{sql}
+--| eval: false
+--| echo: true
+SELECT AVG(dep_delay) AS avg_delay
+LIMIT 10
+FROM flights;
+```
+
+[^126e]: b. Wrong order of keywords.
+
+---
+
 <!--look at exercises: https://github.com/STAT545-UBC/STAT545-UBC-original-website/blob/master/block022_regular-expression.md
 
 which reg expr matches all countries with "ee"
