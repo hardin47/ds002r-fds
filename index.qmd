@@ -142,12 +142,12 @@ schedule <- tribble(
   ' ',
   '{{< fa desktop >}} <a href="" target = "_blank">Fin</a>',
   '<i class="fa-regular fa-circle-question"></i> Quiz 6 12.9.26',
-  'presentations (?) 12.11.26, 9am - noon',
+  'presentations 12.11.26, 9am - noon (choose one presentation day)',
 
   "Week 16 <br> 12.14.26",
   ' ',
   ' ',
-  '<i class="fa-solid fa-chart-column"></i> <a href="https://ds002r-fds.netlify.app/project6">Project 6</a> - due 12.18.26', 'presentations (?) 12.18.26, 9am - noon'
+  '<i class="fa-solid fa-chart-column"></i> <a href="https://ds002r-fds.netlify.app/project6">Project 6</a> - due 12.18.26', 'presentations 12.18.26, 9am - noon (choose one presentation day)'
 )
 ```
 
