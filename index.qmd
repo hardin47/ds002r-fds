@@ -127,14 +127,14 @@ schedule <- tribble(
   ' ',
 
   "Week 13 <br> 11.23.26",
-  'Shiny(?)+ <br> Thanksgiving',
+  'Shiny + <br> Thanksgiving',
   '{{< fa book-open >}} <a href="https://mastering-shiny.org/" target = "_blank">Matering Shiny</a> <br> {{< fa book-open >}} <a href="https://mdsr-book.github.io/mdsr3e/14-datavizIII.html#sec-shiny" target = "_blank">MDSR Interactive web apps with Shiny</a> <br> {{< fa book-open >}} <a href="https://st47s.com/DS002R/Notes/12-shiny.html" target = "_blank">Shiny</a> <br> {{< fa desktop >}} <a href="https://ds002r-fds.netlify.app/slides/2026-11-23-shiny.html" target = "_blank">Shiny</a>',
   '{{< fa code >}} <a href="https://github.com/orgs/ST47S-FODS-Fall2026/repositories" target = "_blank">HW 7</a> - due 11.24.26 <br> <i class="fa-regular fa-circle-question"></i> Quiz 5 <b> Monday </b> 11.23.26 <br>(or Thursday 11.19.26)',
   '<a href = "https://github.com/hardin47/ds002r-fds/tree/main/Shiny_weather" target = "_blank">sample shiny weather files</a>',
 
   "Week 14 <br> 11.30.26",
   'SQL',
-  '{{< fa book-open >}} <a href="https://r4ds.hadley.nz/databases.html" target = "_blank">R4DS Databases</a> <br> {{< fa book-open >}} <a href="https://mdsr-book.github.io/mdsr3e/15-sqlI.html" target = "_blank">MDSR Database querying</a> <br> {{< fa book-open >}} <a href="https://st47s.com/DS002R/Notes/06-sql-joins.html" target = "_blank">SQL joins</a> <br> {{< fa desktop >}} <a href="" target = "_blank">SQL joins</a>',
+  '{{< fa book-open >}} <a href="https://r4ds.hadley.nz/databases.html" target = "_blank">R4DS Databases</a> <br> {{< fa book-open >}} <a href="https://mdsr-book.github.io/mdsr3e/15-sqlI.html" target = "_blank">MDSR Database querying</a> <br> {{< fa book-open >}} <a href="https://st47s.com/DS002R/Notes/06-sql-joins.html" target = "_blank">SQL joins</a> <br> {{< fa desktop >}} <a href="https://ds002r-fds.netlify.app/slides/2026-11-30-joins.html" target = "_blank">SQL joins</a>',
   '<i class="fa-solid fa-chart-column"></i> <a href="https://ds002r-fds.netlify.app/project5">Project 5</a> - due Friday 11.4.26 <br> {{< fa pencil >}} <a href="https://ds002r-fds.netlify.app/handout/ws19_ds2_f26_sql3.pdf" target = "_blank">WS 19 - SQL keywords</a> <br> {{< fa pencil >}} <a href="https://ds002r-fds.netlify.app/handout/ws20_ds2_f26_sql4.pdf" target = "_blank">WS 20 - SQL joins</a>',
   ' ',
 
