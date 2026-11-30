@@ -351,7 +351,7 @@ LIMIT 0, 10;
 
 ## WHERE
 
-The `WHERE` keyword is analogous to the `filter()` function in **dplyr**.  However, keep in mind that there are two **SQL** keywords that resemble the **dplyr** `filter()` function. `WHERE` operates on the [original data]{.underline} in the table and `HAVING` operates on the [result set]{.underline}. 
+The `WHERE` keyword is analogous to the `filter()` function in **dplyr**.  However, keep in mind that there are two **SQL** keywords that resemble the **dplyr** `filter()` function. `WHERE` operates on the [original data]{.underline} in the table and `HAVING` operates on the [results of the GROUP BY]{.underline}. 
 
 ## WHERE {.scrollable}
 
@@ -655,14 +655,16 @@ ORDER BY wday, subject_race;
 
 ::: {.callout-tip appearance="minimal"}
 
-Note that both `GROUP BY` and `ORDER BY` evaluate the data after it has been retrieved.  Therefore, the functions operate on the *results set*, not the original rows of the data. 
+Note that `ORDER BY` evaluates the data after it has been retrieved.  Therefore, the function operate on the *results set*, not the original rows of the data. 
 :::
 
-We are able to `GROUP BY` and `ORDER BY` on the new variables we had created, `wday`.
+We are able to `ORDER BY` on the new variable we created, `wday`.
+
+We are also able to `GROUP BY` on the new variable, `wday`, but that is a shortcut in MySQL (`GROUP BY` typically works on the original rows).
 
 ## HAVING
 
-Recall that `WHERE` acts only on the original data.  If we are interested in traffic stops that happened on `Friday`, we need to use the derived variable `wday` instead of the raw variable `date`.  Fortunately, `HAVING` works on the [results set]{.underline}.  
+Recall that `WHERE` acts only on the original data.  If we are interested in traffic stops that happened on `Friday`, we need to use the derived variable `wday` instead of the raw variable `date`.  Fortunately, `HAVING` works on the [grouped results set]{.underline}.  
 
 ## HAVING
 

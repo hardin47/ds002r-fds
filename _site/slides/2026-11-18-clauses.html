@@ -2510,7 +2510,7 @@ Jo Hardin
 </section>
 <section id="where" class="slide level2">
 <h2>WHERE</h2>
-<p>The <code>WHERE</code> keyword is analogous to the <code>filter()</code> function in <strong>dplyr</strong>. However, keep in mind that there are two <strong>SQL</strong> keywords that resemble the <strong>dplyr</strong> <code>filter()</code> function. <code>WHERE</code> operates on the <u>original data</u> in the table and <code>HAVING</code> operates on the <u>result set</u>.</p>
+<p>The <code>WHERE</code> keyword is analogous to the <code>filter()</code> function in <strong>dplyr</strong>. However, keep in mind that there are two <strong>SQL</strong> keywords that resemble the <strong>dplyr</strong> <code>filter()</code> function. <code>WHERE</code> operates on the <u>original data</u> in the table and <code>HAVING</code> operates on the <u>results of the GROUP BY</u>.</p>
 </section>
 <section id="where-1" class="slide level2 scrollable">
 <h2>WHERE</h2>
@@ -3844,15 +3844,16 @@ Jo Hardin
 <div class="callout callout-tip no-icon callout-style-simple">
 <div class="callout-body">
 <div class="callout-content">
-<p>Note that both <code>GROUP BY</code> and <code>ORDER BY</code> evaluate the data after it has been retrieved. Therefore, the functions operate on the <em>results set</em>, not the original rows of the data.</p>
+<p>Note that <code>ORDER BY</code> evaluates the data after it has been retrieved. Therefore, the function operate on the <em>results set</em>, not the original rows of the data.</p>
 </div>
 </div>
 </div>
-<p>We are able to <code>GROUP BY</code> and <code>ORDER BY</code> on the new variables we had created, <code>wday</code>.</p>
+<p>We are able to <code>ORDER BY</code> on the new variable we created, <code>wday</code>.</p>
+<p>We are also able to <code>GROUP BY</code> on the new variable, <code>wday</code>, but that is a shortcut in MySQL (<code>GROUP BY</code> typically works on the original rows).</p>
 </section>
 <section id="having" class="slide level2">
 <h2>HAVING</h2>
-<p>Recall that <code>WHERE</code> acts only on the original data. If we are interested in traffic stops that happened on <code>Friday</code>, we need to use the derived variable <code>wday</code> instead of the raw variable <code>date</code>. Fortunately, <code>HAVING</code> works on the <u>results set</u>.</p>
+<p>Recall that <code>WHERE</code> acts only on the original data. If we are interested in traffic stops that happened on <code>Friday</code>, we need to use the derived variable <code>wday</code> instead of the raw variable <code>date</code>. Fortunately, <code>HAVING</code> works on the <u>grouped results set</u>.</p>
 </section>
 <section id="having-1" class="slide level2">
 <h2>HAVING</h2>

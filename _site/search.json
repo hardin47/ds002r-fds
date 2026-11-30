@@ -473,7 +473,7 @@
     "href": "slides/2026-11-18-clauses.html#where",
     "title": "SQL statements",
     "section": "WHERE",
-    "text": "WHERE\nThe WHERE keyword is analogous to the filter() function in dplyr. However, keep in mind that there are two SQL keywords that resemble the dplyr filter() function. WHERE operates on the original data in the table and HAVING operates on the result set."
+    "text": "WHERE\nThe WHERE keyword is analogous to the filter() function in dplyr. However, keep in mind that there are two SQL keywords that resemble the dplyr filter() function. WHERE operates on the original data in the table and HAVING operates on the results of the GROUP BY."
   },
   {
     "objectID": "slides/2026-11-18-clauses.html#where-1",
@@ -592,14 +592,14 @@
     "href": "slides/2026-11-18-clauses.html#order-by-3",
     "title": "SQL statements",
     "section": "ORDER BY",
-    "text": "ORDER BY\n\n\n\nNote that both GROUP BY and ORDER BY evaluate the data after it has been retrieved. Therefore, the functions operate on the results set, not the original rows of the data.\n\n\n\nWe are able to GROUP BY and ORDER BY on the new variables we had created, wday."
+    "text": "ORDER BY\n\n\n\nNote that ORDER BY evaluates the data after it has been retrieved. Therefore, the function operate on the results set, not the original rows of the data.\n\n\n\nWe are able to ORDER BY on the new variable we created, wday.\nWe are also able to GROUP BY on the new variable, wday, but that is a shortcut in MySQL (GROUP BY typically works on the original rows)."
   },
   {
     "objectID": "slides/2026-11-18-clauses.html#having",
     "href": "slides/2026-11-18-clauses.html#having",
     "title": "SQL statements",
     "section": "HAVING",
-    "text": "HAVING\nRecall that WHERE acts only on the original data. If we are interested in traffic stops that happened on Friday, we need to use the derived variable wday instead of the raw variable date. Fortunately, HAVING works on the results set."
+    "text": "HAVING\nRecall that WHERE acts only on the original data. If we are interested in traffic stops that happened on Friday, we need to use the derived variable wday instead of the raw variable date. Fortunately, HAVING works on the grouped results set."
   },
   {
     "objectID": "slides/2026-11-18-clauses.html#having-1",
