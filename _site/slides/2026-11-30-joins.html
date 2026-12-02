@@ -2283,15 +2283,6 @@ Jo Hardin
 <p>Connecting the most popular movies of 2015 with the actresses in those movies requires a series of <code>JOIN</code>s. Note that to make the code less onerous, the <code>title</code> table has been aliased by <code>t</code>, the <code>movie_info_idx</code> table has been aliased by <code>idx</code>, the <code>cast_info</code> table has been aliased by <code>a</code>, and the <code>aka_name</code> table has been aliased by <code>n</code>.</p>
 <p>There is a lot of data cleaning to do as some of the <code>person_id</code> values are one to many!! That is, the <code>person_id</code> matches multiple names in the <code>aka_name</code> database.</p>
 </section>
-<section id="other-joins" class="slide level2 scrollable">
-<h2>Other <code>JOIN</code>s</h2>
-<p>Let’s look at <code>RIGHT JOIN</code> and <code>LEFT JOIN</code> using two new smaller tables.</p>
-<ol type="1">
-<li><p>The first has seven movies in it (from 2015 with at least 400,000 IMDb votes).</p></li>
-<li><p>The second consists of almost 3 million actresses (<code>person_role_id = 2</code>). In order to find a subset of actresses, the <code>person_id &gt; 3900000</code> was set arbitrarily (in order to have a smaller group with which to work).</p></li>
-</ol>
-<p>Using subqueries, we can <code>JOIN</code> the two datasets using different <code>JOIN</code> techniques.</p>
-</section>
 <section id="movies" class="slide level2 scrollable">
 <h2>movies:</h2>
 <div class="cell">
@@ -2597,6 +2588,15 @@ Jo Hardin
 </table>
 </div>
 </div>
+</section>
+<section id="other-joins" class="slide level2 scrollable">
+<h2>Other <code>JOIN</code>s</h2>
+<p>Let’s look at <code>RIGHT JOIN</code> and <code>LEFT JOIN</code> using two new smaller tables.</p>
+<ol type="1">
+<li><p>The first has seven movies in it (from 2015 with at least 400,000 IMDb votes).</p></li>
+<li><p>The second consists of almost 3 million actresses (<code>person_role_id = 2</code>). In order to find a subset of actresses, the <code>person_id &gt; 3900000</code> was set arbitrarily (in order to have a smaller group with which to work).</p></li>
+</ol>
+<p>Using subqueries, we can <code>JOIN</code> the two datasets using different <code>JOIN</code> techniques.</p>
 </section>
 <section id="right-join" class="slide level2 scrollable">
 <h2><code>RIGHT JOIN</code></h2>

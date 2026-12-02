@@ -334,17 +334,6 @@ Connecting the most popular movies of 2015 with the actresses in those movies re
 There is a lot of data cleaning to do as some of the `person_id` values are one to many!!  That is, the `person_id` matches multiple names in the `aka_name` database.
 
 
-## Other `JOIN`s
-
-Let's look at `RIGHT JOIN` and `LEFT JOIN` using two new smaller tables.
-
-1. The first has seven movies in it (from 2015 with at least 400,000 IMDb votes).  
-
-2. The second consists of almost 3 million actresses (`person_role_id = 2`).  In order to find a subset of actresses, the `person_id > 3900000` was set arbitrarily (in order to have a smaller group with which to work).
-
-Using subqueries, we can `JOIN` the two datasets using different `JOIN` techniques.
-
-
 ## movies:  {.scrollable}
 
 ```{sql}
@@ -420,6 +409,18 @@ INNER JOIN (SELECT a.person_id,
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 LIMIT 0, 300;
 ```
+
+
+## Other `JOIN`s
+
+Let's look at `RIGHT JOIN` and `LEFT JOIN` using two new smaller tables.
+
+1. The first has seven movies in it (from 2015 with at least 400,000 IMDb votes).  
+
+2. The second consists of almost 3 million actresses (`person_role_id = 2`).  In order to find a subset of actresses, the `person_id > 3900000` was set arbitrarily (in order to have a smaller group with which to work).
+
+Using subqueries, we can `JOIN` the two datasets using different `JOIN` techniques.
+
 
 
 ## `RIGHT JOIN` {.scrollable}

@@ -1,7 +1,7 @@
 ---
 title: Fin
 author: "Jo Hardin"
-subtitle: "December 1, 2025"
+subtitle: "December 7, 2026"
 format:
   revealjs:
     incremental: false
