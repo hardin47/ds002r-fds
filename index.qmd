@@ -134,8 +134,8 @@ schedule <- tribble(
 
   "Week 14 <br> 11.30.26",
   'SQL',
-  '{{< fa book-open >}} <a href="https://r4ds.hadley.nz/databases.html" target = "_blank">R4DS Databases</a> <br> {{< fa book-open >}} <a href="https://mdsr-book.github.io/mdsr3e/15-sqlI.html" target = "_blank">MDSR Database querying</a> <br> {{< fa book-open >}} <a href="https://st47s.com/DS002R/Notes/06-sql-joins.html" target = "_blank">SQL joins</a> <br> {{< fa desktop >}} <a href="https://ds002r-fds.netlify.app/slides/2026-11-30-joins.html" target = "_blank">SQL joins</a>',
-  '<i class="fa-solid fa-chart-column"></i> <a href="https://ds002r-fds.netlify.app/project5">Project 5</a> - due Friday 11.4.26 <br> {{< fa pencil >}} <a href="https://ds002r-fds.netlify.app/handout/ws19_ds2_f26_sql3.pdf" target = "_blank">WS 19 - SQL keywords</a> <br> {{< fa pencil >}} <a href="https://ds002r-fds.netlify.app/handout/ws20_ds2_f26_sql4.pdf" target = "_blank">WS 20 - SQL joins</a>',
+  '{{< fa book-open >}} <a href="https://r4ds.hadley.nz/databases.html" target = "_blank">R4DS Databases</a> <br> {{< fa book-open >}} <a href="https://mdsr-book.github.io/mdsr3e/15-sqlI.html" target = "_blank">MDSR Database querying</a> <br> {{< fa book-open >}} <a href="https://st47s.com/DS002R/Notes/06-sql-joins.html" target = "_blank">SQL joins</a> <br> {{< fa desktop >}} <a href="https://ds002r-fds.netlify.app/slides/2026-11-30-joins.html" target = "_blank">SQL joins</a> <br> {{< fa pencil >}} <a href="https://ds002r-fds.netlify.app/handout/ws19_ds2_f26_sql3.pdf" target = "_blank">WS 19 - SQL keywords</a> <br> {{< fa pencil >}} <a href="https://ds002r-fds.netlify.app/handout/ws20_ds2_f26_sql4.pdf" target = "_blank">WS 20 - SQL joins</a>',
+  '<i class="fa-solid fa-chart-column"></i> <a href="https://ds002r-fds.netlify.app/project5">Project 5</a> - due Friday 11.4.26',
   ' ',
 
   "Week 15 <br> 12.7.26",
