@@ -101,7 +101,7 @@ schedule <- tribble(
   'Tip 16', 
   '`unique()`', 
   'gives the unique values in a variable, cannot be used in a tidy pipeline',
-  'instead: `penguins |> distinct(species)',
+  'instead: `penguins |> distinct(species)`',
 
   'Tip 17', 
   'highlight code + cmd + shift + c', 
@@ -138,11 +138,20 @@ schedule <- tribble(
   'cntrl + space',
   'both Windows and Mac',
 
-  'Tip 4', 
+  'Tip 24', 
   'NA (not available) vs NaN (not a number)', 
   '`is.na()` recognizes both, `is.nan()` only recognizes NaN',
-  'NaN is for computations like `sqrt(-1)` or `0/0`'
+  'NaN is for computations like `sqrt(-1)` or `0/0`',
 
+  'Tip 25', 
+  '**janitor** package', 
+  '`clean_names()` cleans variable names',
+  'awesome for collaborative work where column names are unwieldy',
+
+  'Tip 26', 
+  '**beepr** package', 
+  '`beep()` plays a sound after code has completed',
+  'can be used for code which takes a long time to run'  
 )
 ```
 
