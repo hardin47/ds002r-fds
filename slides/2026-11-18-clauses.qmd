@@ -363,7 +363,7 @@ LIMIT 0, 10;
 
 ## WHERE
 
-The `WHERE` keyword is analogous to the `filter()` function in **dplyr**.  However, keep in mind that there are two **SQL** keywords that resemble the **dplyr** `filter()` function. `WHERE` operates on the [original data]{.underline} in the table and `HAVING` operates on the [results of the GROUP BY]{.underline}. 
+The `WHERE` keyword is analogous to the `filter()` function in **dplyr**.  However, keep in mind that there are two **SQL** keywords that resemble the **dplyr** `filter()` function. `WHERE` operates on the [original data]{.underline} in the table and `HAVING` operates on the [results set]{.underline}. 
 
 ## WHERE {.scrollable}
 
@@ -695,7 +695,33 @@ We are also able to `GROUP BY` on the new variable, `wday`, but that is a shortc
 
 ## HAVING
 
-Recall that `WHERE` acts only on the original data.  If we are interested in traffic stops that happened on `Friday`, we need to use the derived variable `wday` instead of the raw variable `date`.  Fortunately, `HAVING` works on the [grouped results set]{.underline}.  
+Recall that `WHERE` acts only on the original data.  If we are interested in traffic stops that happened on `Friday`, we need to use the derived variable `wday` instead of the raw variable `date`.  Fortunately, `HAVING` works on the [results set]{.underline}.  
+
+<!-- HAVING does not work on the original set unless it is aggregated.
+
+HAVING does not have to be grouped, but it almost always is.
+
+1. works: 
+
+SELECT origin
+  FROM flights
+  GROUP BY origin
+  HAVING AVG(dep_delay) > 10 AND MAX(distance) > 2000;
+
+2. works (bc the variable is in GROUP BY):
+
+SELECT origin, COUNT(*) AS n
+  FROM flights
+  GROUP BY origin
+  HAVING origin != 'LGA';
+
+  3. doesn't work because dep_delay isn't in the results:
+
+ SELECT origin, COUNT(*)
+  FROM flights
+  GROUP BY origin
+  HAVING dep_delay > 60; 
+--> 
 
 ## HAVING
 
@@ -718,8 +744,10 @@ HAVING wday = 'Friday';
 
 While it worked out quite well for us that `HAVING` was able to filter the data based on the results set, the use of `HAVING` was quite onerous because the entire data set was considered before the filter was applied.  That is, if the filter can be done on the original data using `WHERE`, the query will be much faster and more efficient.
 
+<!--
+not true!!!
 Note: `HAVING` requires a `GROUP BY` clause.  And the variable(s) used in `HAVING` must also be part of the `GROUP BY` clause.
-
+-->
 
 ## LIMIT {.scrollable}
 

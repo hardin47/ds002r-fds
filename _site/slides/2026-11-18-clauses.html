@@ -2527,7 +2527,7 @@ Jo Hardin
 </section>
 <section id="where" class="slide level2">
 <h2>WHERE</h2>
-<p>The <code>WHERE</code> keyword is analogous to the <code>filter()</code> function in <strong>dplyr</strong>. However, keep in mind that there are two <strong>SQL</strong> keywords that resemble the <strong>dplyr</strong> <code>filter()</code> function. <code>WHERE</code> operates on the <u>original data</u> in the table and <code>HAVING</code> operates on the <u>results of the GROUP BY</u>.</p>
+<p>The <code>WHERE</code> keyword is analogous to the <code>filter()</code> function in <strong>dplyr</strong>. However, keep in mind that there are two <strong>SQL</strong> keywords that resemble the <strong>dplyr</strong> <code>filter()</code> function. <code>WHERE</code> operates on the <u>original data</u> in the table and <code>HAVING</code> operates on the <u>results set</u>.</p>
 </section>
 <section id="where-1" class="slide level2 scrollable">
 <h2>WHERE</h2>
@@ -3892,7 +3892,32 @@ Jo Hardin
 </section>
 <section id="having" class="slide level2">
 <h2>HAVING</h2>
-<p>Recall that <code>WHERE</code> acts only on the original data. If we are interested in traffic stops that happened on <code>Friday</code>, we need to use the derived variable <code>wday</code> instead of the raw variable <code>date</code>. Fortunately, <code>HAVING</code> works on the <u>grouped results set</u>.</p>
+<p>Recall that <code>WHERE</code> acts only on the original data. If we are interested in traffic stops that happened on <code>Friday</code>, we need to use the derived variable <code>wday</code> instead of the raw variable <code>date</code>. Fortunately, <code>HAVING</code> works on the <u>results set</u>.</p>
+<!-- HAVING does not work on the original set unless it is aggregated.
+
+HAVING does not have to be grouped, but it almost always is.
+
+1. works: 
+
+SELECT origin
+  FROM flights
+  GROUP BY origin
+  HAVING AVG(dep_delay) > 10 AND MAX(distance) > 2000;
+
+2. works (bc the variable is in GROUP BY):
+
+SELECT origin, COUNT(*) AS n
+  FROM flights
+  GROUP BY origin
+  HAVING origin != 'LGA';
+
+  3. doesn't work because dep_delay isn't in the results:
+
+ SELECT origin, COUNT(*)
+  FROM flights
+  GROUP BY origin
+  HAVING dep_delay > 60; 
+-->
 </section>
 <section id="having-1" class="slide level2">
 <h2>HAVING</h2>
@@ -3979,7 +4004,10 @@ Jo Hardin
 <section id="having-2" class="slide level2">
 <h2>HAVING</h2>
 <p>While it worked out quite well for us that <code>HAVING</code> was able to filter the data based on the results set, the use of <code>HAVING</code> was quite onerous because the entire data set was considered before the filter was applied. That is, if the filter can be done on the original data using <code>WHERE</code>, the query will be much faster and more efficient.</p>
-<p>Note: <code>HAVING</code> requires a <code>GROUP BY</code> clause. And the variable(s) used in <code>HAVING</code> must also be part of the <code>GROUP BY</code> clause.</p>
+<!--
+not true!!!
+Note: `HAVING` requires a `GROUP BY` clause.  And the variable(s) used in `HAVING` must also be part of the `GROUP BY` clause.
+-->
 </section>
 <section id="limit" class="slide level2 scrollable">
 <h2>LIMIT</h2>

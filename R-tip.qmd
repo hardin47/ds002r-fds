@@ -151,7 +151,18 @@ schedule <- tribble(
   'Tip 26', 
   '**beepr** package', 
   '`beep()` plays a sound after code has completed',
-  'can be used for code which takes a long time to run'  
+  'can be used for code which takes a long time to run',  
+
+  'Tip 27', 
+  '`flights |> summarize(mean_delay = mean(dep_delay, na.rm = TRUE), .by = origin)`', 
+  'the `group_by()` function can be put inside `summarize()` using `.by`',
+  '`.by` also works in `mutate()`, `filter()`, and `slice()`', 
+
+  'Tip 28', 
+  '`ggsave()`', 
+  '`ggsave()` creates a png or jpg of your plot',
+  'with no plot specified, it defaults to the last plot you created' 
+
 )
 ```
 
