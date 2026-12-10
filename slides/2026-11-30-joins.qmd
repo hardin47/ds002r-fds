@@ -235,6 +235,7 @@ The `movie_info_idx` table does not contain much information about each particul
 
 SELECT * FROM movie_info_idx LIMIT 0, 6;
 ```
+
 ## `JOIN` IMDb title + votes {.scrollable}
 
 * combine the titles with the number of votes so that each title with user votes is included (`INNER JOIN`)
@@ -250,9 +251,9 @@ SELECT title.id,
 FROM title
 JOIN movie_info_idx ON title.id = movie_info_idx.movie_id 
 WHERE title.production_year = 2015 
-    AND title.kind_id = 1                  # movies only
-    AND movie_info_idx.info_type_id = 100  # info_type is votes
-    AND movie_info_idx.info > 150000       # at least 150,000 votes
+    AND title.kind_id = 1                  -- movies only
+    AND movie_info_idx.info_type_id = 100  -- info_type is votes
+    AND movie_info_idx.info > 150000       -- at least 150,000 votes
 ORDER BY movie_info_idx.info DESC
 LIMIT 0, 20;
 ```
@@ -321,10 +322,10 @@ JOIN movie_info_idx AS idx ON t.id = idx.movie_id
 JOIN cast_info AS a ON idx.movie_id = a.movie_id
 JOIN aka_name AS n ON a.person_id = n.person_id
 WHERE t.production_year = 2015 
-    AND t.kind_id = 1           # movies only
-    AND idx.info_type_id = 100  # info_type is votes
-    AND idx.info > 150000       # at least 150,000 votes
-    AND a.role_id = 2           # actresses only
+    AND t.kind_id = 1           -- movies only
+    AND idx.info_type_id = 100  -- info_type is votes
+    AND idx.info > 150000       -- at least 150,000 votes
+    AND a.role_id = 2           -- actresses only
 ORDER BY a.person_id
 LIMIT 0, 50;
 ```
@@ -353,9 +354,9 @@ SELECT t.id,
 FROM title AS t
 JOIN movie_info_idx AS idx ON idx.movie_id = t.id
 WHERE t.production_year = 2015  
-    AND t.kind_id = 1             # movies only
-    AND idx.info_type_id = 100    # info_type is votes
-    AND idx.info > 400000         # at least 400,000 votes
+    AND t.kind_id = 1             -- movies only
+    AND idx.info_type_id = 100    -- info_type is votes
+    AND idx.info > 400000         -- at least 400,000 votes
 ORDER BY idx.info DESC;
 ```
 
@@ -397,15 +398,15 @@ SELECT * FROM
 FROM title AS t
 JOIN movie_info_idx AS idx ON idx.movie_id = t.id
 WHERE t.production_year = 2015  
-    AND t.kind_id = 1               # movies only
-    AND idx.info_type_id = 100      # info_type is votes
-    AND idx.info > 400000) AS movs  # at least 400,000 votes     
+    AND t.kind_id = 1               -- movies only
+    AND idx.info_type_id = 100      -- info_type is votes
+    AND idx.info > 400000) AS movs  -- at least 400,000 votes     
 INNER JOIN (SELECT a.person_id,
        a.movie_id,
        n.name
     FROM cast_info AS a
     JOIN aka_name AS n ON a.person_id = n.person_id
-    WHERE a.role_id = 2             # acresses only
+    WHERE a.role_id = 2             -- actresses only
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 LIMIT 0, 300;
 ```
@@ -438,15 +439,15 @@ SELECT * FROM
 FROM title AS t
 JOIN movie_info_idx AS idx ON idx.movie_id = t.id
 WHERE t.production_year = 2015  
-    AND t.kind_id = 1               # movies only
-    AND idx.info_type_id = 100      # info_type is votes
-    AND idx.info > 400000) AS movs  # at least 400,000 votes     
+    AND t.kind_id = 1               -- movies only
+    AND idx.info_type_id = 100      -- info_type is votes
+    AND idx.info > 400000) AS movs  -- at least 400,000 votes     
 RIGHT JOIN (SELECT a.person_id,
        a.movie_id,
        n.name
     FROM cast_info AS a
     JOIN aka_name AS n ON a.person_id = n.person_id
-    WHERE a.role_id = 2             # acresses only
+    WHERE a.role_id = 2             -- actresses only
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 LIMIT 0, 300;
 ```
@@ -466,15 +467,15 @@ SELECT * FROM
 FROM title AS t
 JOIN movie_info_idx AS idx ON idx.movie_id = t.id
 WHERE t.production_year = 2015  
-    AND t.kind_id = 1               # movies only
-    AND idx.info_type_id = 100      # info_type is votes
-    AND idx.info > 400000) AS movs  # at least 400,000 votes     
+    AND t.kind_id = 1               -- movies only
+    AND idx.info_type_id = 100      -- info_type is votes
+    AND idx.info > 400000) AS movs  -- at least 400,000 votes     
 LEFT JOIN (SELECT a.person_id,
        a.movie_id,
        n.name
     FROM cast_info AS a
     JOIN aka_name AS n ON a.person_id = n.person_id
-    WHERE a.role_id = 2             # acresses only
+    WHERE a.role_id = 2             -- actresses only
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 LIMIT 0, 300;
 ```
@@ -496,15 +497,15 @@ FROM (SELECT t.id,
 FROM title AS t
 JOIN movie_info_idx AS idx ON idx.movie_id = t.id
 WHERE t.production_year = 2015  
-    AND t.kind_id = 1               # movies only
-    AND idx.info_type_id = 100      # info_type is votes
-    AND idx.info > 400000) AS movs  # at least 400,000 votes
+    AND t.kind_id = 1               -- movies only
+    AND idx.info_type_id = 100      -- info_type is votes
+    AND idx.info > 400000) AS movs  -- at least 400,000 votes
 JOIN (SELECT a.person_id,
        a.movie_id,
        n.name
     FROM cast_info AS a
     JOIN aka_name AS n ON a.person_id = n.person_id
-    WHERE a.role_id = 2             # acresses only
+    WHERE a.role_id = 2             -- actresses only
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 GROUP BY acts.person_id;
 ```
@@ -526,15 +527,15 @@ FROM (SELECT t.id,
 FROM title AS t
 JOIN movie_info_idx AS idx ON idx.movie_id = t.id
 WHERE t.production_year = 2015  
-    AND t.kind_id = 1               # movies only
-    AND idx.info_type_id = 100      # info_type is votes
-    AND idx.info > 400000) AS movs  # at least 400,000 votes
+    AND t.kind_id = 1               -- movies only
+    AND idx.info_type_id = 100      -- info_type is votes
+    AND idx.info > 400000) AS movs  -- at least 400,000 votes
 JOIN (SELECT a.person_id,
        a.movie_id,
        n.name
     FROM cast_info AS a
     JOIN aka_name AS n ON a.person_id = n.person_id
-    WHERE a.role_id = 2             # acresses only
+    WHERE a.role_id = 2             -- actresses only
         AND a.person_id > 3900000) AS acts ON acts.movie_id = movs.id
 GROUP BY movs.id;
 ```

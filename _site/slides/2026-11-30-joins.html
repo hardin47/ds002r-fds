@@ -1673,9 +1673,9 @@ Jo Hardin
 <span id="cb21-7"><a aria-label="7"></a><span class="kw">FROM</span> title</span>
 <span id="cb21-8"><a aria-label="8"></a><span class="kw">JOIN</span> movie_info_idx <span class="kw">ON</span> title<span class="ch">.</span>id <span class="op">=</span> movie_info_idx<span class="ch">.</span>movie_id </span>
 <span id="cb21-9"><a aria-label="9"></a><span class="kw">WHERE</span> title<span class="ch">.</span>production_year <span class="op">=</span> <span class="dv">2015</span> </span>
-<span id="cb21-10"><a aria-label="10"></a>    <span class="kw">AND</span> title<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>                  <span class="co"># movies only</span></span>
-<span id="cb21-11"><a aria-label="11"></a>    <span class="kw">AND</span> movie_info_idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>  <span class="co"># info_type is votes</span></span>
-<span id="cb21-12"><a aria-label="12"></a>    <span class="kw">AND</span> movie_info_idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">150000</span>       <span class="co"># at least 150,000 votes</span></span>
+<span id="cb21-10"><a aria-label="10"></a>    <span class="kw">AND</span> title<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>                  <span class="co">-- movies only</span></span>
+<span id="cb21-11"><a aria-label="11"></a>    <span class="kw">AND</span> movie_info_idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>  <span class="co">-- info_type is votes</span></span>
+<span id="cb21-12"><a aria-label="12"></a>    <span class="kw">AND</span> movie_info_idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">150000</span>       <span class="co">-- at least 150,000 votes</span></span>
 <span id="cb21-13"><a aria-label="13"></a><span class="kw">ORDER</span> <span class="kw">BY</span> movie_info_idx<span class="ch">.</span>info <span class="kw">DESC</span></span>
 <span id="cb21-14"><a aria-label="14"></a><span class="kw">LIMIT</span> <span class="dv">0</span>, <span class="dv">20</span>;</span>
 <span id="cb21-15"><a aria-label="15"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2191,10 +2191,10 @@ Jo Hardin
 <span id="cb25-10"><a aria-label="10"></a><span class="kw">JOIN</span> cast_info <span class="kw">AS</span> a <span class="kw">ON</span> idx<span class="ch">.</span>movie_id <span class="op">=</span> a<span class="ch">.</span>movie_id</span>
 <span id="cb25-11"><a aria-label="11"></a><span class="kw">JOIN</span> aka_name <span class="kw">AS</span> n <span class="kw">ON</span> a<span class="ch">.</span>person_id <span class="op">=</span> n<span class="ch">.</span>person_id</span>
 <span id="cb25-12"><a aria-label="12"></a><span class="kw">WHERE</span> t<span class="ch">.</span>production_year <span class="op">=</span> <span class="dv">2015</span> </span>
-<span id="cb25-13"><a aria-label="13"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>           <span class="co"># movies only</span></span>
-<span id="cb25-14"><a aria-label="14"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>  <span class="co"># info_type is votes</span></span>
-<span id="cb25-15"><a aria-label="15"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">150000</span>       <span class="co"># at least 150,000 votes</span></span>
-<span id="cb25-16"><a aria-label="16"></a>    <span class="kw">AND</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>           <span class="co"># actresses only</span></span>
+<span id="cb25-13"><a aria-label="13"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>           <span class="co">-- movies only</span></span>
+<span id="cb25-14"><a aria-label="14"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>  <span class="co">-- info_type is votes</span></span>
+<span id="cb25-15"><a aria-label="15"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">150000</span>       <span class="co">-- at least 150,000 votes</span></span>
+<span id="cb25-16"><a aria-label="16"></a>    <span class="kw">AND</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>           <span class="co">-- actresses only</span></span>
 <span id="cb25-17"><a aria-label="17"></a><span class="kw">ORDER</span> <span class="kw">BY</span> a<span class="ch">.</span>person_id</span>
 <span id="cb25-18"><a aria-label="18"></a><span class="kw">LIMIT</span> <span class="dv">0</span>, <span class="dv">50</span>;</span>
 <span id="cb25-19"><a aria-label="19"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2302,9 +2302,9 @@ Jo Hardin
 <span id="cb26-14"><a aria-label="14"></a><span class="kw">FROM</span> title <span class="kw">AS</span> t</span>
 <span id="cb26-15"><a aria-label="15"></a><span class="kw">JOIN</span> movie_info_idx <span class="kw">AS</span> idx <span class="kw">ON</span> idx<span class="ch">.</span>movie_id <span class="op">=</span> t<span class="ch">.</span>id</span>
 <span id="cb26-16"><a aria-label="16"></a><span class="kw">WHERE</span> t<span class="ch">.</span>production_year <span class="op">=</span> <span class="dv">2015</span>  </span>
-<span id="cb26-17"><a aria-label="17"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>             <span class="co"># movies only</span></span>
-<span id="cb26-18"><a aria-label="18"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>    <span class="co"># info_type is votes</span></span>
-<span id="cb26-19"><a aria-label="19"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>         <span class="co"># at least 400,000 votes</span></span>
+<span id="cb26-17"><a aria-label="17"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>             <span class="co">-- movies only</span></span>
+<span id="cb26-18"><a aria-label="18"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>    <span class="co">-- info_type is votes</span></span>
+<span id="cb26-19"><a aria-label="19"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>         <span class="co">-- at least 400,000 votes</span></span>
 <span id="cb26-20"><a aria-label="20"></a><span class="kw">ORDER</span> <span class="kw">BY</span> idx<span class="ch">.</span>info <span class="kw">DESC</span>;</span>
 <span id="cb26-21"><a aria-label="21"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
@@ -2482,15 +2482,15 @@ Jo Hardin
 <span id="cb28-7"><a aria-label="7"></a><span class="kw">FROM</span> title <span class="kw">AS</span> t</span>
 <span id="cb28-8"><a aria-label="8"></a><span class="kw">JOIN</span> movie_info_idx <span class="kw">AS</span> idx <span class="kw">ON</span> idx<span class="ch">.</span>movie_id <span class="op">=</span> t<span class="ch">.</span>id</span>
 <span id="cb28-9"><a aria-label="9"></a><span class="kw">WHERE</span> t<span class="ch">.</span>production_year <span class="op">=</span> <span class="dv">2015</span>  </span>
-<span id="cb28-10"><a aria-label="10"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co"># movies only</span></span>
-<span id="cb28-11"><a aria-label="11"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co"># info_type is votes</span></span>
-<span id="cb28-12"><a aria-label="12"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co"># at least 400,000 votes     </span></span>
+<span id="cb28-10"><a aria-label="10"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co">-- movies only</span></span>
+<span id="cb28-11"><a aria-label="11"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co">-- info_type is votes</span></span>
+<span id="cb28-12"><a aria-label="12"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co">-- at least 400,000 votes     </span></span>
 <span id="cb28-13"><a aria-label="13"></a><span class="kw">INNER</span> <span class="kw">JOIN</span> (<span class="kw">SELECT</span> a<span class="ch">.</span>person_id,</span>
 <span id="cb28-14"><a aria-label="14"></a>       a<span class="ch">.</span>movie_id,</span>
 <span id="cb28-15"><a aria-label="15"></a>       n<span class="ch">.</span>name</span>
 <span id="cb28-16"><a aria-label="16"></a>    <span class="kw">FROM</span> cast_info <span class="kw">AS</span> a</span>
 <span id="cb28-17"><a aria-label="17"></a>    <span class="kw">JOIN</span> aka_name <span class="kw">AS</span> n <span class="kw">ON</span> a<span class="ch">.</span>person_id <span class="op">=</span> n<span class="ch">.</span>person_id</span>
-<span id="cb28-18"><a aria-label="18"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co"># acresses only</span></span>
+<span id="cb28-18"><a aria-label="18"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co">-- actresses only</span></span>
 <span id="cb28-19"><a aria-label="19"></a>        <span class="kw">AND</span> a<span class="ch">.</span>person_id <span class="op">&gt;</span> <span class="dv">3900000</span>) <span class="kw">AS</span> acts <span class="kw">ON</span> acts<span class="ch">.</span>movie_id <span class="op">=</span> movs<span class="ch">.</span>id</span>
 <span id="cb28-20"><a aria-label="20"></a><span class="kw">LIMIT</span> <span class="dv">0</span>, <span class="dv">300</span>;</span>
 <span id="cb28-21"><a aria-label="21"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2611,15 +2611,15 @@ Jo Hardin
 <span id="cb29-7"><a aria-label="7"></a><span class="kw">FROM</span> title <span class="kw">AS</span> t</span>
 <span id="cb29-8"><a aria-label="8"></a><span class="kw">JOIN</span> movie_info_idx <span class="kw">AS</span> idx <span class="kw">ON</span> idx<span class="ch">.</span>movie_id <span class="op">=</span> t<span class="ch">.</span>id</span>
 <span id="cb29-9"><a aria-label="9"></a><span class="kw">WHERE</span> t<span class="ch">.</span>production_year <span class="op">=</span> <span class="dv">2015</span>  </span>
-<span id="cb29-10"><a aria-label="10"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co"># movies only</span></span>
-<span id="cb29-11"><a aria-label="11"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co"># info_type is votes</span></span>
-<span id="cb29-12"><a aria-label="12"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co"># at least 400,000 votes     </span></span>
+<span id="cb29-10"><a aria-label="10"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co">-- movies only</span></span>
+<span id="cb29-11"><a aria-label="11"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co">-- info_type is votes</span></span>
+<span id="cb29-12"><a aria-label="12"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co">-- at least 400,000 votes     </span></span>
 <span id="cb29-13"><a aria-label="13"></a><span class="kw">RIGHT</span> <span class="kw">JOIN</span> (<span class="kw">SELECT</span> a<span class="ch">.</span>person_id,</span>
 <span id="cb29-14"><a aria-label="14"></a>       a<span class="ch">.</span>movie_id,</span>
 <span id="cb29-15"><a aria-label="15"></a>       n<span class="ch">.</span>name</span>
 <span id="cb29-16"><a aria-label="16"></a>    <span class="kw">FROM</span> cast_info <span class="kw">AS</span> a</span>
 <span id="cb29-17"><a aria-label="17"></a>    <span class="kw">JOIN</span> aka_name <span class="kw">AS</span> n <span class="kw">ON</span> a<span class="ch">.</span>person_id <span class="op">=</span> n<span class="ch">.</span>person_id</span>
-<span id="cb29-18"><a aria-label="18"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co"># acresses only</span></span>
+<span id="cb29-18"><a aria-label="18"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co">-- actresses only</span></span>
 <span id="cb29-19"><a aria-label="19"></a>        <span class="kw">AND</span> a<span class="ch">.</span>person_id <span class="op">&gt;</span> <span class="dv">3900000</span>) <span class="kw">AS</span> acts <span class="kw">ON</span> acts<span class="ch">.</span>movie_id <span class="op">=</span> movs<span class="ch">.</span>id</span>
 <span id="cb29-20"><a aria-label="20"></a><span class="kw">LIMIT</span> <span class="dv">0</span>, <span class="dv">300</span>;</span>
 <span id="cb29-21"><a aria-label="21"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2724,15 +2724,15 @@ Jo Hardin
 <span id="cb30-7"><a aria-label="7"></a><span class="kw">FROM</span> title <span class="kw">AS</span> t</span>
 <span id="cb30-8"><a aria-label="8"></a><span class="kw">JOIN</span> movie_info_idx <span class="kw">AS</span> idx <span class="kw">ON</span> idx<span class="ch">.</span>movie_id <span class="op">=</span> t<span class="ch">.</span>id</span>
 <span id="cb30-9"><a aria-label="9"></a><span class="kw">WHERE</span> t<span class="ch">.</span>production_year <span class="op">=</span> <span class="dv">2015</span>  </span>
-<span id="cb30-10"><a aria-label="10"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co"># movies only</span></span>
-<span id="cb30-11"><a aria-label="11"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co"># info_type is votes</span></span>
-<span id="cb30-12"><a aria-label="12"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co"># at least 400,000 votes     </span></span>
+<span id="cb30-10"><a aria-label="10"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co">-- movies only</span></span>
+<span id="cb30-11"><a aria-label="11"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co">-- info_type is votes</span></span>
+<span id="cb30-12"><a aria-label="12"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co">-- at least 400,000 votes     </span></span>
 <span id="cb30-13"><a aria-label="13"></a><span class="kw">LEFT</span> <span class="kw">JOIN</span> (<span class="kw">SELECT</span> a<span class="ch">.</span>person_id,</span>
 <span id="cb30-14"><a aria-label="14"></a>       a<span class="ch">.</span>movie_id,</span>
 <span id="cb30-15"><a aria-label="15"></a>       n<span class="ch">.</span>name</span>
 <span id="cb30-16"><a aria-label="16"></a>    <span class="kw">FROM</span> cast_info <span class="kw">AS</span> a</span>
 <span id="cb30-17"><a aria-label="17"></a>    <span class="kw">JOIN</span> aka_name <span class="kw">AS</span> n <span class="kw">ON</span> a<span class="ch">.</span>person_id <span class="op">=</span> n<span class="ch">.</span>person_id</span>
-<span id="cb30-18"><a aria-label="18"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co"># acresses only</span></span>
+<span id="cb30-18"><a aria-label="18"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co">-- actresses only</span></span>
 <span id="cb30-19"><a aria-label="19"></a>        <span class="kw">AND</span> a<span class="ch">.</span>person_id <span class="op">&gt;</span> <span class="dv">3900000</span>) <span class="kw">AS</span> acts <span class="kw">ON</span> acts<span class="ch">.</span>movie_id <span class="op">=</span> movs<span class="ch">.</span>id</span>
 <span id="cb30-20"><a aria-label="20"></a><span class="kw">LIMIT</span> <span class="dv">0</span>, <span class="dv">300</span>;</span>
 <span id="cb30-21"><a aria-label="21"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2845,15 +2845,15 @@ Jo Hardin
 <span id="cb31-8"><a aria-label="8"></a><span class="kw">FROM</span> title <span class="kw">AS</span> t</span>
 <span id="cb31-9"><a aria-label="9"></a><span class="kw">JOIN</span> movie_info_idx <span class="kw">AS</span> idx <span class="kw">ON</span> idx<span class="ch">.</span>movie_id <span class="op">=</span> t<span class="ch">.</span>id</span>
 <span id="cb31-10"><a aria-label="10"></a><span class="kw">WHERE</span> t<span class="ch">.</span>production_year <span class="op">=</span> <span class="dv">2015</span>  </span>
-<span id="cb31-11"><a aria-label="11"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co"># movies only</span></span>
-<span id="cb31-12"><a aria-label="12"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co"># info_type is votes</span></span>
-<span id="cb31-13"><a aria-label="13"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co"># at least 400,000 votes</span></span>
+<span id="cb31-11"><a aria-label="11"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co">-- movies only</span></span>
+<span id="cb31-12"><a aria-label="12"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co">-- info_type is votes</span></span>
+<span id="cb31-13"><a aria-label="13"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co">-- at least 400,000 votes</span></span>
 <span id="cb31-14"><a aria-label="14"></a><span class="kw">JOIN</span> (<span class="kw">SELECT</span> a<span class="ch">.</span>person_id,</span>
 <span id="cb31-15"><a aria-label="15"></a>       a<span class="ch">.</span>movie_id,</span>
 <span id="cb31-16"><a aria-label="16"></a>       n<span class="ch">.</span>name</span>
 <span id="cb31-17"><a aria-label="17"></a>    <span class="kw">FROM</span> cast_info <span class="kw">AS</span> a</span>
 <span id="cb31-18"><a aria-label="18"></a>    <span class="kw">JOIN</span> aka_name <span class="kw">AS</span> n <span class="kw">ON</span> a<span class="ch">.</span>person_id <span class="op">=</span> n<span class="ch">.</span>person_id</span>
-<span id="cb31-19"><a aria-label="19"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co"># acresses only</span></span>
+<span id="cb31-19"><a aria-label="19"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co">-- actresses only</span></span>
 <span id="cb31-20"><a aria-label="20"></a>        <span class="kw">AND</span> a<span class="ch">.</span>person_id <span class="op">&gt;</span> <span class="dv">3900000</span>) <span class="kw">AS</span> acts <span class="kw">ON</span> acts<span class="ch">.</span>movie_id <span class="op">=</span> movs<span class="ch">.</span>id</span>
 <span id="cb31-21"><a aria-label="21"></a><span class="kw">GROUP</span> <span class="kw">BY</span> acts<span class="ch">.</span>person_id;</span>
 <span id="cb31-22"><a aria-label="22"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -2927,15 +2927,15 @@ Jo Hardin
 <span id="cb32-9"><a aria-label="9"></a><span class="kw">FROM</span> title <span class="kw">AS</span> t</span>
 <span id="cb32-10"><a aria-label="10"></a><span class="kw">JOIN</span> movie_info_idx <span class="kw">AS</span> idx <span class="kw">ON</span> idx<span class="ch">.</span>movie_id <span class="op">=</span> t<span class="ch">.</span>id</span>
 <span id="cb32-11"><a aria-label="11"></a><span class="kw">WHERE</span> t<span class="ch">.</span>production_year <span class="op">=</span> <span class="dv">2015</span>  </span>
-<span id="cb32-12"><a aria-label="12"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co"># movies only</span></span>
-<span id="cb32-13"><a aria-label="13"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co"># info_type is votes</span></span>
-<span id="cb32-14"><a aria-label="14"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co"># at least 400,000 votes</span></span>
+<span id="cb32-12"><a aria-label="12"></a>    <span class="kw">AND</span> t<span class="ch">.</span>kind_id <span class="op">=</span> <span class="dv">1</span>               <span class="co">-- movies only</span></span>
+<span id="cb32-13"><a aria-label="13"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info_type_id <span class="op">=</span> <span class="dv">100</span>      <span class="co">-- info_type is votes</span></span>
+<span id="cb32-14"><a aria-label="14"></a>    <span class="kw">AND</span> idx<span class="ch">.</span>info <span class="op">&gt;</span> <span class="dv">400000</span>) <span class="kw">AS</span> movs  <span class="co">-- at least 400,000 votes</span></span>
 <span id="cb32-15"><a aria-label="15"></a><span class="kw">JOIN</span> (<span class="kw">SELECT</span> a<span class="ch">.</span>person_id,</span>
 <span id="cb32-16"><a aria-label="16"></a>       a<span class="ch">.</span>movie_id,</span>
 <span id="cb32-17"><a aria-label="17"></a>       n<span class="ch">.</span>name</span>
 <span id="cb32-18"><a aria-label="18"></a>    <span class="kw">FROM</span> cast_info <span class="kw">AS</span> a</span>
 <span id="cb32-19"><a aria-label="19"></a>    <span class="kw">JOIN</span> aka_name <span class="kw">AS</span> n <span class="kw">ON</span> a<span class="ch">.</span>person_id <span class="op">=</span> n<span class="ch">.</span>person_id</span>
-<span id="cb32-20"><a aria-label="20"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co"># acresses only</span></span>
+<span id="cb32-20"><a aria-label="20"></a>    <span class="kw">WHERE</span> a<span class="ch">.</span>role_id <span class="op">=</span> <span class="dv">2</span>             <span class="co">-- actresses only</span></span>
 <span id="cb32-21"><a aria-label="21"></a>        <span class="kw">AND</span> a<span class="ch">.</span>person_id <span class="op">&gt;</span> <span class="dv">3900000</span>) <span class="kw">AS</span> acts <span class="kw">ON</span> acts<span class="ch">.</span>movie_id <span class="op">=</span> movs<span class="ch">.</span>id</span>
 <span id="cb32-22"><a aria-label="22"></a><span class="kw">GROUP</span> <span class="kw">BY</span> movs<span class="ch">.</span>id;</span>
 <span id="cb32-23"><a aria-label="23"></a><span class="in">```</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
